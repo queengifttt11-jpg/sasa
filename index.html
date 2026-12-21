@@ -1,0 +1,1267 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>for chairil with love</title>
+
+<style>
+/* =====================================================
+   RESET
+===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji",
+    "Noto Color Emoji", "Android Emoji";
+    background: linear-gradient(135deg, #ffdce9, #f8b5ce, #ffdce9);
+    color: #64283f;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 90% 30%, rgba(255,255,255,.6) 0 2px, transparent 3px),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,.6) 0 2px, transparent 3px);
+    background-size: 100px 100px, 130px 130px, 160px 160px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =====================================================
+   APP
+===================================================== */
+.app {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+.card {
+    width: min(100%, 360px);
+    min-height: 570px;
+    padding: 22px 18px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.38);
+    border: 2px solid rgba(255,255,255,.85);
+    box-shadow:
+        0 15px 35px rgba(174,61,101,.20),
+        inset 0 0 20px rgba(255,255,255,.3);
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 20px;
+    border: 2px solid rgba(240,81,125,.65);
+    pointer-events: none;
+}
+
+/* =====================================================
+   CORNERS
+===================================================== */
+.corner {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border: 3px solid #f15d8b;
+    z-index: 10;
+}
+
+.corner.tl {
+    top: 14px;
+    left: 14px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 5px 0 0 0;
+}
+
+.corner.tr {
+    top: 14px;
+    right: 14px;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 5px 0 0;
+}
+
+.corner.bl {
+    bottom: 14px;
+    left: 14px;
+    border-right: none;
+    border-top: none;
+    border-radius: 0 0 0 5px;
+}
+
+.corner.br {
+    bottom: 14px;
+    right: 14px;
+    border-left: none;
+    border-top: none;
+    border-radius: 0 0 5px 0;
+}
+
+/* =====================================================
+   PAGE
+===================================================== */
+.page {
+    width: 100%;
+    min-height: 520px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+}
+
+.page.active {
+    display: flex;
+    animation: pageIn .6s ease;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =====================================================
+   TITLE
+===================================================== */
+.title {
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 5px rgba(126,43,74,.35);
+}
+
+.subtitle {
+    color: white;
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: center;
+    font-weight: 600;
+    margin: 12px 0 18px;
+    text-shadow: 0 2px 4px rgba(126,43,74,.3);
+}
+
+/* =====================================================
+   ENVELOPE
+===================================================== */
+.envelope-custom {
+    width: 275px;
+    height: 185px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .3s ease;
+}
+
+.envelope-custom:hover {
+    transform: translateY(-4px);
+}
+
+.envelope-custom img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.envelope-placeholder {
+    width: 275px;
+    height: 185px;
+    border: 2px dashed rgba(210,63,108,.55);
+    border-radius: 12px;
+    background: rgba(255,255,255,.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #a64063;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* =====================================================
+   BUTTON
+===================================================== */
+.open-btn {
+    border: 3px solid white;
+    background: linear-gradient(135deg, #dd315d, #f15d87);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 15px rgba(184,45,83,.3);
+    transition: .2s;
+}
+
+.open-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.open-btn:active {
+    transform: scale(.95);
+}
+
+/* =====================================================
+   PAGE 2
+===================================================== */
+.open-envelope-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.open-envelope-placeholder {
+    width: 285px;
+    height: 205px;
+    border: 2px dashed rgba(210,63,108,.55);
+    border-radius: 12px;
+    background: rgba(255,255,255,.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #a64063;
+    font-size: 14px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.open-envelope-image {
+    width: 285px;
+    height: 205px;
+    object-fit: contain;
+}
+
+/* =====================================================
+   PAGE 3
+===================================================== */
+.letter-card {
+    width: 100%;
+    max-height: 460px;
+    overflow-y: auto;
+    background: rgba(255,255,255,.95);
+    border-radius: 18px;
+    padding: 20px 17px;
+    box-shadow: 0 10px 25px rgba(145,47,83,.15);
+    border: 1px solid rgba(222,83,123,.25);
+}
+
+.letter-card::-webkit-scrollbar {
+    width: 4px;
+}
+
+.letter-card::-webkit-scrollbar-thumb {
+    background: #ed7198;
+    border-radius: 20px;
+}
+
+/* =====================================================
+   CHARACTER
+===================================================== */
+.character-placeholder {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 16px;
+    border: 2px dashed rgba(213,72,111,.5);
+    border-radius: 18px;
+    background: #f8edf2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #a64063;
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.character-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+.message {
+    color: #55283d;
+    font-size: 15px;
+    line-height: 1.65;
+    white-space: pre-line;
+    text-align: left;
+}
+
+/* =====================================================
+   CURSOR
+===================================================== */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 17px;
+    background: #e84f7c;
+    vertical-align: middle;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* =====================================================
+   CONTINUE
+===================================================== */
+.continue-btn {
+    margin: 20px auto 0;
+    display: none;
+    border: none;
+    background: #ed5d89;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =====================================================
+   APOLOGY
+===================================================== */
+.apology-box {
+    width: 100%;
+    max-width: 310px;
+    background: white;
+    border-radius: 20px;
+    padding: 27px 18px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(143,45,80,.18);
+    overflow: hidden;
+    position: relative;
+}
+
+/* =====================================================
+   CHARACTER FINAL
+===================================================== */
+.final-character {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 14px;
+    border: 2px dashed rgba(211,75,112,.45);
+    border-radius: 18px;
+    background: #f9edf2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #a64063;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.final-character img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* =====================================================
+   APOLOGY TITLE
+===================================================== */
+.apology-title {
+    font-size: 23px;
+    font-weight: 800;
+    color: #bd315f;
+    margin-bottom: 9px;
+}
+
+/* =====================================================
+   APOLOGY TEXT
+===================================================== */
+.apology-text {
+    color: #693148;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+/* =====================================================
+   BUTTON AREA
+===================================================== */
+.buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 60px;
+    position: relative;
+}
+
+/* =====================================================
+   MAAFIN BUTTON
+===================================================== */
+.yes-btn {
+    border: none;
+    background: linear-gradient(135deg, #e83f71, #f46b97);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(216,56,105,.3);
+    transform: scale(1);
+    transition: transform .35s ease;
+}
+
+/* =====================================================
+   ENGGA BUTTON
+===================================================== */
+.no-btn {
+    border: none;
+    background: #e7e7e7;
+    color: #777;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+/* =====================================================
+   SUCCESS
+===================================================== */
+.success {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: white;
+    z-index: 30;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+}
+
+.success.show {
+    display: flex;
+    animation: successIn .5s ease;
+}
+
+.success-heart {
+    font-size: 65px;
+    animation: heartBeat 1s infinite;
+}
+
+.success h2 {
+    color: #bd315f;
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.success p {
+    color: #693148;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+@keyframes successIn {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* =====================================================
+   FLOATING HEART
+===================================================== */
+.floating-heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ec6790;
+    font-size: 17px;
+    pointer-events: none;
+    z-index: 100;
+    animation: floatHeart 5s linear forwards;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   MUSIC CONTROL
+===================================================== */
+.music-control {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    border: 2px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+    background: rgba(255,255,255,.72);
+    color: #bd315f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 6px 16px rgba(143,45,80,.18);
+    backdrop-filter: blur(5px);
+}
+
+.music-control.playing {
+    animation: musicPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* =====================================================
+   EMOJI SUPPORT - MOBILE
+===================================================== */
+.message,
+.subtitle,
+.title,
+.apology-text,
+.apology-title,
+.success,
+button {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif,
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Noto Color Emoji",
+        "Android Emoji";
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+@media(max-width:380px) {
+    .card {
+        width: 340px;
+        min-height: 550px;
+        padding: 18px 14px;
+    }
+
+    .page {
+        min-height: 510px;
+    }
+
+    .envelope-custom {
+        width: 250px;
+        height: 168px;
+    }
+
+    .envelope-placeholder {
+        width: 250px;
+        height: 168px;
+    }
+
+    .open-envelope-placeholder,
+    .open-envelope-image {
+        width: 255px;
+        height: 185px;
+    }
+
+    .title {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND MUSIC
+     WAJIB ADA FILE musik.mp3
+     Letakkan satu folder dengan index.html.
+===================================================== -->
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =====================================================
+     MUSIC CONTROL
+===================================================== -->
+
+<button
+    class="music-control"
+    id="musicControl"
+    onclick="toggleMusic()"
+    aria-label="Putar atau jeda musik">
+    ♫
+</button>
+
+<div class="app">
+    <div class="card">
+
+        <!-- CORNERS -->
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <!-- =================================================
+             PAGE 1
+        ================================================= -->
+
+        <section class="page active" id="page1">
+
+            <h1 class="title">
+                Pesan buat Kamuu 💌
+            </h1>
+
+            <div
+                class="envelope-custom"
+                onclick="goToOpenEnvelope()">
+
+                <div class="envelope-placeholder">
+                    <img src="envelope.png" alt="Envelope">
+                </div>
+
+            </div>
+
+            <div class="subtitle">
+                Klik suratnya & baca
+                <br>
+                sampai akhir yaa 🥺🤍
+            </div>
+
+            <button
+                class="open-btn"
+                onclick="goToOpenEnvelope()">
+                Buka Surat 💌
+            </button>
+
+        </section>
+
+        <!-- =================================================
+             PAGE 2
+        ================================================= -->
+
+        <section class="page" id="page2">
+
+            <h1 class="title">
+                Buka Suratnya 💌
+            </h1>
+
+            <div class="open-envelope-wrapper">
+
+                <div class="open-envelope-placeholder">
+                    <img
+                        class="open-envelope-image"
+                        src="envelope-buka.png"
+                        alt="Envelope Terbuka">
+                </div>
+
+            </div>
+
+            <div class="subtitle">
+                Suratnya sudah terbuka 🤍
+                <br>
+                sekarang baca isinya yaa
+            </div>
+
+            <button
+                class="open-btn"
+                onclick="goToMessage()">
+                Baca Surat 🤍
+            </button>
+
+        </section>
+
+        <!-- =================================================
+             PAGE 3
+        ================================================= -->
+
+        <section class="page" id="page3">
+
+            <div class="letter-card">
+
+                <!-- CHARACTER -->
+                <div class="final-character">
+                    <img src="icon.webp" alt="Karakter">
+                </div>
+
+                <!-- MESSAGE -->
+                <div class="message" id="message"></div>
+
+                <button
+                    class="continue-btn"
+                    id="continueBtn"
+                    onclick="goToApology()">
+                    lanjut 🤍
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             PAGE 4
+        ================================================= -->
+
+        <section class="page" id="page4">
+
+            <div class="apology-box">
+
+                <!-- CHARACTER -->
+                <div class="final-character">
+                    <img src="icon1.webp" alt="Karakter">
+                </div>
+
+                <div class="apology-title">
+                    Aku minta maaf 🥺💗
+                </div>
+
+                <div class="apology-text">
+                    Aku beneran gak bermaksud
+                    bikin kamu kesel.
+                    <br>
+                    Maafin aku, ya? 🥺
+                </div>
+
+                <div class="buttons">
+
+                    <!-- MAAFIN -->
+                    <button
+                        class="yes-btn"
+                        id="yesBtn"
+                        onclick="forgive()">
+                        Maafin 🥺
+                    </button>
+
+                    <!-- ENGGA -->
+                    <button
+                        class="no-btn"
+                        id="noBtn"
+                        onclick="noButtonClicked()">
+                        Engga 😭
+                    </button>
+
+                </div>
+
+                <!-- SUCCESS -->
+                <div class="success" id="success">
+
+                    <div class="final-character">
+                        <img src="icon2.webp" alt="Karakter">
+                    </div>
+
+                    <h2>
+                        Makasihh 🥺
+                    </h2>
+
+                    <p>
+                        Aku janji bakal
+                        berusaha lebih baik lagi.
+                        <br><br>
+                        jangan giniiin aku lagii yaaa sayaaaanggg🥹☹️🫠
+                        <br><br>
+                        I love u more🤍❤️‍🩹
+                    </p>
+
+                    <button
+                        class="open-btn"
+                        style="margin-top:20px; font-size:14px; padding:10px 18px;"
+                        onclick="showPage(1)">
+                        Replay 💌
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
+<script>
+
+/* =====================================================
+   PAGE FUNCTION
+===================================================== */
+
+function showPage(number) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+    document
+        .getElementById("page" + number)
+        .classList.add("active");
+
+}
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+const bgMusic =
+    document.getElementById("bgMusic");
+
+const musicControl =
+    document.getElementById("musicControl");
+
+/* Volume */
+bgMusic.volume = 0.45;
+
+/* =====================================================
+   PLAY MUSIC
+===================================================== */
+
+function playMusic() {
+
+    bgMusic
+        .play()
+        .then(() => {
+
+            musicControl
+                .classList
+                .add("playing");
+
+            musicControl.textContent = "♫";
+
+        })
+        .catch(() => {
+
+            /*
+                Browser/HP mungkin memblokir autoplay.
+                Musik akan dicoba lagi ketika user
+                melakukan interaksi.
+            */
+
+        });
+
+}
+
+/* =====================================================
+   TOGGLE MUSIC
+===================================================== */
+
+function toggleMusic() {
+
+    if (bgMusic.paused) {
+
+        playMusic();
+
+    } else {
+
+        bgMusic.pause();
+
+        musicControl
+            .classList
+            .remove("playing");
+
+        musicControl.textContent = "♪";
+
+    }
+
+}
+
+/* =====================================================
+   AUTOPLAY SAAT LOAD
+===================================================== */
+
+window.addEventListener("load", () => {
+    playMusic();
+});
+
+/* =====================================================
+   FALLBACK AUTOPLAY
+===================================================== */
+
+[
+    "click",
+    "touchstart",
+    "pointerdown"
+].forEach(eventName => {
+
+    document.addEventListener(
+        eventName,
+        () => {
+
+            if (bgMusic.paused) {
+                playMusic();
+            }
+
+        },
+        { once: true }
+    );
+
+});
+
+/* =====================================================
+   PAGE 1 → PAGE 2
+===================================================== */
+
+function goToOpenEnvelope() {
+
+    playMusic();
+    showPage(2);
+    createHearts();
+
+}
+
+/* =====================================================
+   PAGE 2 → PAGE 3
+===================================================== */
+
+function goToMessage() {
+
+    playMusic();
+    showPage(3);
+    startTyping();
+    createHearts();
+
+}
+
+/* =====================================================
+   PAGE 3 → PAGE 4
+===================================================== */
+
+function goToApology() {
+
+    playMusic();
+    showPage(4);
+    createHearts();
+
+}
+
+/* =====================================================
+   LONG MESSAGE
+===================================================== */
+
+const messageText = `Maafkan Aku, Ya? 🥺
+
+Sayang, sebelumnya aku mau bilang kalau aku benar-benar minta maaf atas semua kesalahan yang sudah aku lakukan. Aku tahu mungkin kata maaf saja tidak cukup untuk memperbaiki semuanya, apalagi kalau sikap dan perkataan aku sudah membuat kamu kecewa.
+
+Aku sadar aku terlalu egois, terlalu mengikuti emosi, dan mungkin kurang memahami apa yang sebenarnya kamu rasakan. Ada saatnya aku tidak bisa mengontrol sikap, bahkan tanpa sadar membuat kamu merasa tidak dihargai.
+
+Aku minta maaf kalau selama ini aku belum bisa menjadi pasangan yang selalu kamu harapkan. Maaf kalau aku sering membuat kamu kepikiran, membuat kamu sedih, atau membuat hari-hari kamu jadi tidak menyenangkan karena sikap aku.
+
+Percayalah, aku tidak pernah berniat membuat kamu merasa seperti itu. Aku juga tahu bahwa niat baik saja tidak cukup kalau tindakan aku masih sering menyakiti perasaan kamu.
+
+
+Aku Mau Belajar Lebih Baik 💗
+
+Aku tidak mau terus-terusan mengulangi kesalahan yang sama. Aku ingin belajar lebih dewasa dalam menghadapi masalah, belajar mengendalikan emosi, belajar mendengarkan kamu, dan belajar memahami perasaan kamu tanpa harus selalu menunggu kamu menjelaskan semuanya.
+Aku tahu hubungan bukan tentang siapa yang paling benar atau siapa yang harus selalu mengalah. Hubungan adalah tentang dua orang yang mau saling memahami, saling menghargai, dan sama-sama memperbaiki diri. Aku ingin kita bisa membicarakan semuanya dengan baik-baik.
+Aku juga tidak akan meminta kamu untuk langsung melupakan semuanya. Aku paham kalau kamu butuh waktu. Aku akan menghargai perasaan kamu.
+
+
+Terima Kasih Sudah Bertahan 💗
+
+Terima kasih karena selama ini sudah hadir dalam hidup aku. Terima kasih untuk setiap perhatian kecil, waktu yang kamu luangkan, kesabaran, dan semua hal sederhana yang mungkin sering lupa aku hargai.
+
+Aku bersyukur bisa mengenal kamu. Aku ingin kita tetap punya banyak cerita indah, banyak tawa, dan banyak kenangan yang bisa kita ingat bersama.
+
+Aku tidak menjanjikan bahwa aku akan menjadi seseorang yang sempurna, tetapi aku ingin terus berusaha menjadi lebih baik. Aku ingin membuktikan permintaan maaf ini lewat sikap dan tindakan, bukan hanya lewat kata-kata.
+
+Aku gamau kamu diem kaya gini terus tapi aku juga nggak tau caranya gimana buat minta maaf sama kamu. Semoga cara ini bisa bikin kamu maafin aku 
+
+Sekali lagi, maafin aku ya, sayang. Jangan simpan semuanya sendirian. Kalau ada yang ingin kamu ceritakan, aku siap mendengarkan.
+
+
+I Love You CHAIRIL ANWAR💗
+
+Maaf untuk kemarin, terima kasih untuk hari ini, dan semoga masih ada banyak hari esok untuk kita.`;
+
+/* =====================================================
+   TYPING EFFECT
+===================================================== */
+
+let typingStarted = false;
+
+function startTyping() {
+
+    if (typingStarted) {
+        return;
+    }
+
+    typingStarted = true;
+
+    const message =
+        document.getElementById("message");
+
+    const continueBtn =
+        document.getElementById("continueBtn");
+
+    let index = 0;
+
+    /*
+       Intl.Segmenter membaca emoji sebagai satu
+       karakter utuh, termasuk skin tone dan variasi emoji.
+    */
+
+    const characters = (
+        typeof Intl !== "undefined" &&
+        typeof Intl.Segmenter !== "undefined"
+    )
+        ? Array.from(
+            new Intl.Segmenter(
+                "id",
+                { granularity: "grapheme" }
+            ).segment(messageText),
+            item => item.segment
+        )
+        : Array.from(messageText);
+
+    const cursor =
+        document.createElement("span");
+
+    cursor.className = "cursor";
+
+    message.appendChild(cursor);
+
+    const typing = setInterval(() => {
+
+        if (index < characters.length) {
+
+            cursor.insertAdjacentText(
+                "beforebegin",
+                characters[index]
+            );
+
+            index++;
+
+        } else {
+
+            clearInterval(typing);
+            cursor.remove();
+
+            continueBtn.style.display = "block";
+
+            createHearts();
+
+        }
+
+    }, 25);
+
+}
+
+/* =====================================================
+   BUTTON ENGGA
+===================================================== */
+
+let yesScale = 1;
+
+function noButtonClicked() {
+
+    yesScale += 0.35;
+
+    const yesBtn =
+        document.getElementById("yesBtn");
+
+    yesBtn.style.transform =
+        `scale(${yesScale})`;
+
+    createHearts();
+
+    const noBtn =
+        document.getElementById("noBtn");
+
+    noBtn.style.transform =
+        `scale(
+            ${Math.max(
+                0.65,
+                1 - (yesScale - 1) * .15
+            )}
+        )`;
+
+    if (yesScale >= 2.8) {
+
+        yesBtn.style.position = "relative";
+        yesBtn.style.zIndex = "20";
+
+    }
+
+}
+
+/* =====================================================
+   MAAFIN
+===================================================== */
+
+function forgive() {
+
+    const success =
+        document.getElementById("success");
+
+    yesScale += 0.25;
+
+    document
+        .getElementById("yesBtn")
+        .style.transform =
+        `scale(${yesScale})`;
+
+    createHearts();
+
+    setTimeout(() => {
+
+        success.classList.add("show");
+
+        createHearts();
+
+        setTimeout(createHearts, 400);
+        setTimeout(createHearts, 800);
+        setTimeout(createHearts, 1200);
+
+    }, 450);
+
+}
+
+/* =====================================================
+   FLOATING HEART
+===================================================== */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML =
+        Math.random() > .5 ? "♡" : "♥";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (13 + Math.random() * 15) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+
+}
+
+function createHearts() {
+
+    for (let i = 0; i < 6; i++) {
+
+        setTimeout(
+            createHeart,
+            i * 150
+        );
+
+    }
+
+}
+
+/* =====================================================
+   PERIODIC HEART
+===================================================== */
+
+setInterval(() => {
+
+    if (Math.random() > .55) {
+        createHeart();
+    }
+
+}, 2500);
+
+/* =====================================================
+   START
+===================================================== */
+
+window.addEventListener("load", () => {
+
+    setTimeout(
+        createHearts,
+        900
+    );
+
+});
+
+</script>
+
+</body>
+</html>
